@@ -1,0 +1,555 @@
+<!DOCTYPE html>
+<html lang="en">
+{% load static %}
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <title>Book Cab</title>
+  <script>
+    function confirmBooking() {
+      alert("Information Processed");
+    }
+  </script>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: "Poppins", sans-serif;
+    }
+
+    body {
+      min-height: 100vh;
+      background-color: #ebe5dd;
+      color: #2f241d;
+    }
+
+    .main {
+      margin: auto;
+      max-width: 1200px;
+    }
+
+    .hero {
+      min-height: 100vh;
+      background-image: linear-gradient(rgba(28, 18, 12, 0.62), rgba(28, 18, 12, 0.48)),
+        url("/static/image/backgroundMARCH17.avif");
+      background-size: cover;
+      background-position: center;
+      background-attachment: fixed;
+      padding: 20px 20px 90px;
+    }
+
+    .logo {
+      color: rgb(245, 245, 245);
+      background-color: #7d3c12;
+      border-radius: 5px;
+      font-size: 35px;
+      font-family: Helvetica, sans-serif;
+      padding: 10px 20px;
+      float: left;
+      margin-top: 5px;
+    }
+
+    .main-list {
+      float: right;
+      font-variant: small-caps;
+      list-style-type: none;
+      margin-top: 20px;
+      margin-right: 10px;
+      font-size: 20px;
+    }
+
+    .main-list-item {
+      display: inline-block;
+    }
+
+    .main-list-item a {
+      text-decoration: none;
+      color: white;
+      border: 1px solid transparent;
+      padding: 5px 20px;
+      transition: 0.7s ease;
+    }
+
+    .main-list-item a:hover,
+    .active a {
+      background-color: #7d3c12;
+    }
+
+    .hero-content {
+      clear: both;
+      max-width: 1200px;
+      margin: 0 auto;
+      min-height: calc(100vh - 90px);
+      display: grid;
+      grid-template-columns: 1.1fr 0.95fr;
+      gap: 40px;
+      align-items: center;
+      padding-top: 30px;
+    }
+
+    .intro {
+      color: white;
+      max-width: 560px;
+    }
+
+    .intro h1 {
+      font-size: clamp(2.4rem, 5vw, 4.5rem);
+      font-variant: small-caps;
+      line-height: 1.08;
+      margin-bottom: 18px;
+    }
+
+    .intro p {
+      font-size: 1.05rem;
+      line-height: 1.8;
+      color: rgba(255, 255, 255, 0.88);
+      margin-bottom: 26px;
+    }
+
+    .intro-badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .intro-badges span {
+      padding: 10px 16px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      color: white;
+      font-size: 0.92rem;
+    }
+
+    .booking-card {
+      background: rgba(255, 248, 241, 0.96);
+      border-radius: 22px;
+      padding: 30px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.22);
+      backdrop-filter: blur(4px);
+    }
+
+    .booking-card h2 {
+      color: #7d3c12;
+      font-size: 1.9rem;
+      margin-bottom: 8px;
+    }
+
+    .booking-card p {
+      color: #5f5147;
+      line-height: 1.6;
+      margin-bottom: 22px;
+    }
+
+    .booking-form {
+      display: grid;
+      gap: 18px;
+    }
+
+    .field label {
+      display: block;
+      font-size: 0.95rem;
+      font-weight: 600;
+      color: #3a2c23;
+      margin-bottom: 8px;
+    }
+
+    .field select {
+      width: 100%;
+      padding: 13px 14px;
+      border-radius: 10px;
+      border: 1px solid #d9c7b7;
+      background: #fffdfb;
+      color: #2f241d;
+      font-size: 0.95rem;
+      outline: none;
+    }
+
+    .field select:focus {
+      border-color: #7d3c12;
+      box-shadow: 0 0 0 3px rgba(125, 60, 18, 0.12);
+    }
+
+    .booking-button {
+      width: 100%;
+      border: none;
+      background-color: #7d3c12;
+      color: white;
+      padding: 14px 18px;
+      border-radius: 10px;
+      cursor: pointer;
+      font-weight: 600;
+      font-size: 0.98rem;
+      transition: 0.3s ease;
+    }
+
+    .booking-button:hover {
+      background-color: #5f2d0d;
+      transform: translateY(-1px);
+    }
+
+    .fleet-section {
+      max-width: 1200px;
+      margin: -40px auto 60px;
+      padding: 0 20px;
+      position: relative;
+      z-index: 2;
+    }
+
+    .fleet-header {
+      text-align: center;
+      margin-bottom: 34px;
+    }
+
+    .fleet-header p {
+      color: #7d3c12;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      margin-bottom: 8px;
+    }
+
+    .fleet-header h3 {
+      font-size: clamp(2rem, 4vw, 3rem);
+      color: #2f241d;
+    }
+
+    .cab-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 24px;
+    }
+
+    .cab-card {
+      background: #fffaf5;
+      border: 1px solid #eadbcf;
+      border-radius: 18px;
+      overflow: hidden;
+      box-shadow: 0 14px 35px rgba(0, 0, 0, 0.08);
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .cab-card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.14);
+    }
+
+    .cab-image {
+      position: relative;
+      height: 220px;
+      overflow: hidden;
+    }
+
+    .cab-image img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.35s ease;
+    }
+
+    .cab-card:hover .cab-image img {
+      transform: scale(1.06);
+    }
+
+    .cab-image h4 {
+      position: absolute;
+      left: 16px;
+      bottom: 16px;
+      background: rgba(125, 60, 18, 0.9);
+      color: white;
+      padding: 10px 14px;
+      border-radius: 10px;
+      font-size: 1rem;
+      letter-spacing: 0.4px;
+    }
+
+    .cab-details {
+      list-style: none;
+      padding: 22px 22px 18px;
+    }
+
+    .cab-details li {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 10px 0;
+      border-bottom: 1px dashed #dbcbbf;
+      font-size: 0.93rem;
+    }
+
+    .cab-details li:last-child {
+      border-bottom: none;
+    }
+
+    .cab-details span {
+      font-weight: 600;
+      color: #7d3c12;
+      text-align: right;
+    }
+
+    .book-link {
+      display: block;
+      width: calc(100% - 44px);
+      margin: 0 22px 22px;
+      text-align: center;
+      text-decoration: none;
+      background-color: #7d3c12;
+      color: white;
+      padding: 12px 16px;
+      border-radius: 10px;
+      font-weight: 600;
+      transition: 0.3s ease;
+    }
+
+    .book-link:hover {
+      background-color: #5f2d0d;
+    }
+
+    @media screen and (max-width: 1000px) {
+      .main-list {
+        font-size: 17px;
+      }
+
+      .hero-content {
+        grid-template-columns: 1fr;
+      }
+
+      .cab-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media screen and (max-width: 800px) {
+      .main-list {
+        font-size: 12px;
+      }
+
+      .fleet-section {
+        margin-top: 30px;
+      }
+    }
+
+    @media screen and (max-width: 650px) {
+      .logo {
+        float: none;
+        display: inline-block;
+        margin-bottom: 12px;
+        font-size: 26px;
+      }
+
+      .main-list {
+        float: none;
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 6px;
+        margin: 10px 0 0;
+        font-size: 12px;
+        font-weight: bold;
+      }
+
+      .main-list-item a {
+        padding: 6px 12px;
+      }
+
+      .hero,
+      .fleet-section {
+        padding-left: 14px;
+        padding-right: 14px;
+      }
+
+      .booking-card {
+        padding: 22px 18px;
+      }
+
+      .cab-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .cab-details li {
+        flex-direction: column;
+      }
+
+      .cab-details span {
+        text-align: left;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="hero">
+    <nav class="main">
+      <h2 class="logo">TOURS and TRAVELS</h2>
+      <ul class="main-list">
+        <li class="main-list-item"><a href="{% url 'index' %}">Home</a></li>
+        <li class="main-list-item"><a href="{% url 'famousplaces' %}">Famous Places</a></li>
+        <li class="main-list-item"><a href="{% url 'restaurants' %}">Restaurants</a></li>
+        <li class="main-list-item active"><a href="{% url 'booking' %}">BOOK CAB</a></li>
+        <li class="main-list-item"><a href="{% url 'contactus' %}">Contact Us</a></li>
+      </ul>
+    </nav>
+
+    <section class="hero-content">
+      <div class="intro">
+        <h1>Book The Right Cab For Your Journey</h1>
+        <p>
+          Choose your pickup and destination, then explore the available cab options below. The page now follows
+          the same clean and warm style as your home page without changing the main booking flow.
+        </p>
+        <div class="intro-badges">
+          <span>Reliable Trips</span>
+          <span>Airport Pickup</span>
+          <span>Outstation Travel</span>
+        </div>
+      </div>
+
+      <div class="booking-card">
+        <h2>Quick Booking</h2>
+        <p>Select your route details and continue with the cab that suits your travel plan.</p>
+        <form method="post" class="booking-form">
+          {% csrf_token %}
+
+          <div class="field">
+            <label for="location">Location</label>
+            <select name="location" id="location">
+              <option value="BANGALORE">BANGALORE</option>
+              <option value="BIDAR">BIDAR</option>
+              <option value="KALABURGI">KALABURGI</option>
+              <option value="VIJAYPURA">VIJAYPURA</option>
+              <option value="KODAGU">KODAGU</option>
+              <option value="MYSURU">MYSURU</option>
+              <option value="MANDYA">MANDYA</option>
+              <option value="KOLAR">KOLAR</option>
+              <option value="TUMKUR">TUMKUR</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label for="destination">Destination</label>
+            <select name="destination" id="destination">
+              <option value="BANGALORE">BANGALORE</option>
+              <option value="BIDAR">BIDAR</option>
+              <option value="KALABURGI">KALABURGI</option>
+              <option value="VIJAYPURA">VIJAYPURA</option>
+              <option value="KODAGU">KODAGU</option>
+              <option value="MYSURU">MYSURU</option>
+              <option value="MANDYA">MANDYA</option>
+              <option value="KOLAR">KOLAR</option>
+              <option value="TUMKUR">TUMKUR</option>
+            </select>
+          </div>
+
+          <button type="submit" class="booking-button" onclick="confirmBooking()">Confirm</button>
+        </form>
+      </div>
+    </section>
+  </header>
+
+  <section class="fleet-section">
+    <div class="fleet-header">
+      <p>Cab For Hire</p>
+      <h3>Our Cabs</h3>
+    </div>
+
+    <div class="cab-grid">
+      <div class="cab-card">
+        <div class="cab-image">
+          <img src="{% static 'image/tataindica.jpg' %}" alt="Tata Indica" />
+          <h4>TATA INDICA</h4>
+        </div>
+        <ul class="cab-details">
+          <li>SEATING CAPACITY <span>4+1</span></li>
+          <li>LOCAL TRAVEL TARIFF <span>8HR/80KM Rs 2500</span></li>
+          <li>EXTRA HOUR <span>Rs 150</span></li>
+          <li>OUTSTATION TRAVEL TARIFF <span>PER KM Rs 11</span></li>
+          <li>MIN KM/DAY <span>300 KM</span></li>
+          <li>AIRPORT PICK/DROP <span>Rs 1500</span></li>
+        </ul>
+        <a class="book-link" href="{% url 'payment' %}">Book Now</a>
+      </div>
+
+      <div class="cab-card">
+        <div class="cab-image">
+          <img src="{% static 'image/tataindigo.jpg' %}" alt="Tata Indigo" />
+          <h4>TATA INDIGO</h4>
+        </div>
+        <ul class="cab-details">
+          <li>SEATING CAPACITY <span>4+1</span></li>
+          <li>LOCAL TRAVEL TARIFF <span>8HR/80KM Rs 2500</span></li>
+          <li>EXTRA HOUR <span>Rs 150</span></li>
+          <li>OUTSTATION TRAVEL TARIFF <span>PER KM Rs 11</span></li>
+          <li>MIN KM/DAY <span>300 KM</span></li>
+          <li>AIRPORT PICK/DROP <span>Rs 1500</span></li>
+        </ul>
+        <a class="book-link" href="{% url 'payment' %}">Book Now</a>
+      </div>
+
+      <div class="cab-card">
+        <div class="cab-image">
+          <img src="{% static 'image/toyotaetios.jpg' %}" alt="Toyota Etios" />
+          <h4>TOYOTA ETIOS</h4>
+        </div>
+        <ul class="cab-details">
+          <li>SEATING CAPACITY <span>4+1</span></li>
+          <li>LOCAL TRAVEL TARIFF <span>8HR/80KM Rs 2500</span></li>
+          <li>EXTRA HOUR <span>Rs 150</span></li>
+          <li>OUTSTATION TRAVEL TARIFF <span>PER KM Rs 11</span></li>
+          <li>MIN KM/DAY <span>300 KM</span></li>
+          <li>AIRPORT PICK/DROP <span>Rs 1500</span></li>
+        </ul>
+        <a class="book-link" href="{% url 'payment' %}">Book Now</a>
+      </div>
+
+      <div class="cab-card">
+        <div class="cab-image">
+          <img src="{% static 'image/chevrolettavera.jpg' %}" alt="Chevrolet Tavera" />
+          <h4>CHEVROLET TAVERA</h4>
+        </div>
+        <ul class="cab-details">
+          <li>SEATING CAPACITY <span>7+1,8+1,9+1</span></li>
+          <li>LOCAL TRAVEL TARIFF <span>8HR/80KM Rs 3000</span></li>
+          <li>EXTRA HOUR <span>Rs 200</span></li>
+          <li>OUTSTATION TRAVEL TARIFF <span>PER KM Rs 16</span></li>
+          <li>MIN KM/DAY <span>300 KM</span></li>
+          <li>AIRPORT PICK/DROP <span>Rs 2000</span></li>
+        </ul>
+        <a class="book-link" href="{% url 'payment' %}">Book Now</a>
+      </div>
+
+      <div class="cab-card">
+        <div class="cab-image">
+          <img src="{% static 'image/toyotainnova.jpg' %}" alt="Toyota Innova" />
+          <h4>TOYOTA INNOVA</h4>
+        </div>
+        <ul class="cab-details">
+          <li>SEATING CAPACITY <span>6+1,7+1</span></li>
+          <li>LOCAL TRAVEL TARIFF <span>8HR/80KM Rs 3000</span></li>
+          <li>EXTRA HOUR <span>Rs 200</span></li>
+          <li>OUTSTATION TRAVEL TARIFF <span>PER KM Rs 16</span></li>
+          <li>MIN KM/DAY <span>300 KM</span></li>
+          <li>AIRPORT PICK/DROP <span>Rs 2000</span></li>
+        </ul>
+        <a class="book-link" href="{% url 'payment' %}">Book Now</a>
+      </div>
+
+      <div class="cab-card">
+        <div class="cab-image">
+          <img src="{% static 'image/tempotraveller.jpg' %}" alt="Tempo Traveller" />
+          <h4>TEMPO TRAVELLER</h4>
+        </div>
+        <ul class="cab-details">
+          <li>SEATING CAPACITY <span>12+1,13+1</span></li>
+          <li>LOCAL TRAVEL TARIFF <span>8HR/80KM Rs 4500</span></li>
+          <li>EXTRA HOUR <span>Rs 300</span></li>
+          <li>OUTSTATION TRAVEL TARIFF <span>PER KM Rs 20</span></li>
+          <li>MIN KM/DAY <span>300 KM</span></li>
+          <li>AIRPORT PICK/DROP <span>Rs 4500</span></li>
+        </ul>
+        <a class="book-link" href="{% url 'payment' %}">Book Now</a>
+      </div>
+    </div>
+  </section>
+</body>
+</html>

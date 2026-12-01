@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="en">
+{% load static %}
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <title>Login</title>
+  <script>
+    function logged() {
+      alert("You are LOGGED IN");
+    }
+  </script>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: "Poppins", sans-serif;
+    }
+
+    body {
+      min-height: 100vh;
+      background-color: #ebe5dd;
+      color: #2f241d;
+    }
+
+    .main {
+      margin: auto;
+      max-width: 1200px;
+    }
+
+    .hero {
+      min-height: 100vh;
+      background-image: linear-gradient(rgba(0, 0, 0, 0.35), rgba(0, 0, 0, 0.35)),
+        url("/static/image/backgroundMARCH17.avif");
+      background-size: cover;
+      background-position: center;
+      background-attachment: fixed;
+      padding: 20px 20px 60px;
+    }
+
+    .logo {
+      color: rgb(245, 245, 245);
+      background-color: #7d3c12;
+      padding: 10px 20px;
+      border-radius: 5px;
+      font-size: 35px;
+      font-family: Helvetica, sans-serif;
+      float: left;
+      margin-top: 5px;
+    }
+
+    .main-list {
+      float: right;
+      font-variant: small-caps;
+      list-style-type: none;
+      margin-top: 20px;
+      margin-right: 10px;
+      font-size: 20px;
+    }
+
+    .main-list-item {
+      display: inline-block;
+    }
+
+    .main-list-item a {
+      text-decoration: none;
+      color: white;
+      border: 1px solid transparent;
+      padding: 5px 20px;
+      transition: 0.7s ease;
+    }
+
+    .main-list-item a:hover,
+    .active a {
+      background-color: #7d3c12;
+    }
+
+    .hero-content {
+      clear: both;
+      max-width: 1200px;
+      margin: 0 auto;
+      min-height: calc(100vh - 90px);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 40px;
+      padding-top: 30px;
+    }
+
+    .intro {
+      max-width: 520px;
+      color: white;
+    }
+
+    .intro h1 {
+      font-size: clamp(2.4rem, 5vw, 4.4rem);
+      font-variant: small-caps;
+      line-height: 1.08;
+      margin-bottom: 16px;
+    }
+
+    .intro p {
+      font-size: 1.05rem;
+      line-height: 1.8;
+      color: rgba(255, 255, 255, 0.88);
+      margin-bottom: 24px;
+    }
+
+    .login-card {
+      width: min(100%, 390px);
+      background: rgba(255, 248, 241, 0.95);
+      border-radius: 18px;
+      padding: 28px;
+      box-shadow: 0 18px 45px rgba(0, 0, 0, 0.22);
+      backdrop-filter: blur(4px);
+    }
+
+    .login-card h2 {
+      text-align: center;
+      color: #7d3c12;
+      font-size: 2rem;
+      margin-bottom: 8px;
+    }
+
+    .login-card .subtitle {
+      text-align: center;
+      color: #5f5147;
+      margin-bottom: 22px;
+      line-height: 1.6;
+      font-size: 0.95rem;
+    }
+
+    form {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    form label {
+      color: #3a2c23;
+      font-weight: 600;
+      font-size: 0.95rem;
+    }
+
+    .t {
+      width: 100%;
+      margin-top: 8px;
+      padding: 12px 14px;
+      border: 1px solid #d9c7b7;
+      border-radius: 10px;
+      background: #fffdfb;
+      color: #2f241d;
+      font-size: 0.95rem;
+      outline: none;
+    }
+
+    .t:focus {
+      border-color: #7d3c12;
+      box-shadow: 0 0 0 3px rgba(125, 60, 18, 0.12);
+    }
+
+    .submit-btn {
+      width: 100%;
+      border: none;
+      background-color: #7d3c12;
+      color: white;
+      font-size: 1rem;
+      font-weight: 600;
+      padding: 13px 18px;
+      border-radius: 10px;
+      cursor: pointer;
+      transition: 0.3s ease;
+      margin-top: 4px;
+    }
+
+    .submit-btn:hover {
+      background-color: #5f2d0d;
+      transform: translateY(-1px);
+    }
+
+    .para-2 {
+      text-align: center;
+      color: #5f5147;
+      font-size: 0.95rem;
+      margin-top: 4px;
+    }
+
+    .para-2 a {
+      color: #7d3c12;
+      text-decoration: none;
+      font-weight: 600;
+    }
+
+    @media screen and (max-width: 1000px) {
+      .main-list {
+        font-size: 17px;
+      }
+    }
+
+    @media screen and (max-width: 800px) {
+      .main-list {
+        font-size: 12px;
+      }
+
+      .hero-content {
+        flex-direction: column;
+        justify-content: center;
+      }
+
+      .intro,
+      .login-card {
+        max-width: 100%;
+      }
+    }
+
+    @media screen and (max-width: 650px) {
+      .logo {
+        float: none;
+        display: inline-block;
+        margin-bottom: 12px;
+        font-size: 26px;
+      }
+
+      .main-list {
+        float: none;
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 6px;
+        margin: 10px 0 0;
+        font-size: 12px;
+        font-weight: bold;
+      }
+
+      .main-list-item a {
+        padding: 6px 12px;
+      }
+
+      .hero {
+        padding-left: 14px;
+        padding-right: 14px;
+      }
+
+      .login-card {
+        padding: 22px 18px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="hero">
+    <nav class="main">
+      <h2 class="logo">TOURS and TRAVELS</h2>
+      <ul class="main-list">
+        <li class="main-list-item"><a href="{% url 'index' %}">Home</a></li>
+        <li class="main-list-item"><a href="{% url 'famousplaces' %}">Famous Places</a></li>
+        <li class="main-list-item"><a href="{% url 'restaurants' %}">Restaurants</a></li>
+        <li class="main-list-item"><a href="{% url 'booking' %}">Book CAB</a></li>
+        <li class="main-list-item"><a href="{% url 'contactus' %}">Contact Us</a></li>
+      </ul>
+    </nav>
+
+    <section class="hero-content">
+      <div class="intro">
+        <h1>Welcome Back To Your Travel Portal</h1>
+        <p>
+          Sign in to continue your bookings and travel plans. The page now follows the same home-page style while
+          keeping your existing login form fields and submission behavior unchanged.
+        </p>
+      </div>
+
+      <div class="login-card">
+        <h2>Login</h2>
+        <p class="subtitle">Enter your account details to access your travel dashboard.</p>
+        <form method="post">
+          {% csrf_token %}
+          <label for="lemail">
+            Email
+            <input type="text" class="t" name="lemail" id="lemail" required />
+          </label>
+          <label for="lpassword">
+            Password
+            <input type="text" class="t" name="lpassword" id="lpassword" required />
+          </label>
+          <input type="submit" class="submit-btn" onclick="logged()" value="LOGIN" />
+          <p class="para-2">
+            Not have an account? <a href="{% url 'index' %}">Sign Up Here</a>
+          </p>
+        </form>
+      </div>
+    </section>
+  </header>
+</body>
+</html>
